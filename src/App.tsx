@@ -4,6 +4,7 @@
  */
 
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
 import { StoreLayout } from './components/layout/StoreLayout';
 import { HomePage } from './pages/HomePage';
@@ -21,25 +22,27 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
   return (
-    <CartProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<StoreLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="/shop" element={<ShopPage />} />
-            <Route path="/ndam" element={<NdamPage />} />
-            <Route path="/products/:slug" element={<ProductDetailPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/creative-production" element={<CreativeProductionPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/cart" element={<CartPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/order-confirmation/:reference" element={<OrderConfirmationPage />} />
-            <Route path="/admin" element={<AdminPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </CartProvider>
+    <ThemeProvider>
+      <CartProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<StoreLayout />}>
+              <Route index element={<HomePage />} />
+              <Route path="/shop" element={<ShopPage />} />
+              <Route path="/ndam" element={<NdamPage />} />
+              <Route path="/products/:slug" element={<ProductDetailPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/creative-production" element={<CreativeProductionPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/order-confirmation/:reference" element={<OrderConfirmationPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </CartProvider>
+    </ThemeProvider>
   );
 }

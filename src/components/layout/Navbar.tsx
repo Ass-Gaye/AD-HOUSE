@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, MessageCircle, ShoppingBag } from 'lucide-react';
+import { Menu, X, MessageCircle, ShoppingBag, Sun, Moon, ChevronRight } from 'lucide-react';
 import { AD_HOUSE_BRAND } from '../../config/brand';
 import { buildGeneralWhatsAppUrl } from '../../lib/whatsapp';
 import { useCart } from '../../context/CartContext';
+import { useTheme } from '../../context/ThemeContext';
 
 const NAV_LINKS = [
   { to: '/shop', label: 'Shop' },
@@ -13,10 +14,22 @@ const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ] as const;
 
+const DRAWER_STAGGER_CLASSES = [
+  'delay-[40ms]',
+  'delay-[75ms]',
+  'delay-[110ms]',
+  'delay-[145ms]',
+  'delay-[180ms]',
+  'delay-[215ms]',
+  'delay-[250ms]',
+] as const;
+
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const { totalItems } = useCart();
+  const { theme, toggleTheme } = useTheme();
+  const isLight = theme === 'light';
   const whatsappUrl = buildGeneralWhatsAppUrl();
 
   // Close drawer on route navigation
@@ -96,8 +109,23 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Zone 3: Shopping Bag link + mobile hamburger button */}
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          {/* Zone 3: Theme toggle + Shopping Bag link + mobile hamburger button */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center border border-[#2C2C2C] text-white transition-colors duration-150 hover:border-[#D6A52D] hover:text-[#D6A52D]"
+              aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+              aria-pressed={isLight}
+              title={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+            >
+              {isLight ? (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+
             <Link
               to="/cart"
               onClick={closeMenu}
@@ -112,10 +140,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#262626] text-white transition-colors hover:border-[#D6A52D] hover:text-[#D6A52D] md:hidden"
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center border border-[#262626] text-white transition-all duration-150 hover:border-[#D6A52D] hover:text-[#D6A52D] active:scale-95 md:hidden"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              aria-controls="mobile-nav-drawer"
+              aria-controls="mobile-menu-drawer"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -128,77 +156,165 @@ export function Navbar() {
       </header>
 
       {/*
-        Mobile navigation drawer rendered as a sibling of <header> so CSS
-        `backdrop-filter` on the header never traps `position: fixed` sizing.
+        Mobile navigation backdrop & slide-in drawer rendered as siblings of <header>
+        so CSS `backdrop-filter` on the header never traps `position: fixed` sizing.
       */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation menu"
-          className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col justify-between overflow-y-auto border-t border-[#222222] bg-[#080808] px-6 py-8 md:hidden"
-        >
+      <div
+        aria-hidden="true"
+        onClick={closeMenu}
+        className={`fixed inset-x-0 top-[72px] bottom-0 z-40 bg-black/80 transition-opacity duration-300 ease-out md:hidden ${
+          mobileOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      <div
+        id="mobile-menu-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!mobileOpen}
+        aria-label="Mobile navigation menu"
+        className={`fixed top-[72px] right-0 bottom-0 z-50 flex w-full max-w-[380px] flex-col justify-between overflow-y-auto overscroll-contain border-t border-l border-[#222222] bg-[#080808] shadow-2xl transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+          mobileOpen
+            ? 'visible pointer-events-auto translate-x-0'
+            : 'invisible pointer-events-none translate-x-full'
+        }`}
+      >
+        <div>
+          <div className="flex items-center justify-between border-b border-[#1F1F1F] px-6 py-4">
+            <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D6A52D]">
+              Navigation
+            </span>
+            <span className="text-xs text-[#8E8E8E]">{AD_HOUSE_BRAND.slogan}</span>
+          </div>
+
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#1F1F1F]">
             <NavLink
               to="/"
               end
               onClick={closeMenu}
               className={({ isActive }) =>
-                `py-4 font-editorial text-3xl transition-colors ${
-                  isActive ? 'text-[#D6A52D]' : 'text-white hover:text-[#D6A52D]'
-                }`
+                `group flex min-h-[58px] w-full items-center justify-between px-6 py-3 font-editorial text-[28px] leading-tight transition-[opacity,transform,color,background-color] duration-300 ease-out hover:bg-[#161616] active:opacity-75 ${
+                  mobileOpen
+                    ? `translate-x-0 opacity-100 ${DRAWER_STAGGER_CLASSES[0]}`
+                    : 'translate-x-3 opacity-0 delay-0'
+                } ${isActive ? 'text-[#D6A52D]' : 'text-white hover:text-[#D6A52D]'}`
               }
             >
-              Home
+              {({ isActive }) => (
+                <>
+                  <span>Home</span>
+                  <ChevronRight
+                    className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
+                      isActive
+                        ? 'translate-x-0.5 text-[#D6A52D]'
+                        : 'text-[#8E8E8E] group-hover:translate-x-0.5 group-hover:text-[#D6A52D]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </>
+              )}
             </NavLink>
-            {NAV_LINKS.map((link) => (
+
+            {NAV_LINKS.map((link, index) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `py-4 font-editorial text-3xl transition-colors ${
-                    isActive ? 'text-[#D6A52D]' : 'text-white hover:text-[#D6A52D]'
-                  }`
+                  `group flex min-h-[58px] w-full items-center justify-between px-6 py-3 font-editorial text-[28px] leading-tight transition-[opacity,transform,color,background-color] duration-300 ease-out hover:bg-[#161616] active:opacity-75 ${
+                    mobileOpen
+                      ? `translate-x-0 opacity-100 ${DRAWER_STAGGER_CLASSES[index + 1]}`
+                      : 'translate-x-3 opacity-0 delay-0'
+                  } ${isActive ? 'text-[#D6A52D]' : 'text-white hover:text-[#D6A52D]'}`
                 }
               >
-                {link.label}
+                {({ isActive }) => (
+                  <>
+                    <span>{link.label}</span>
+                    <ChevronRight
+                      className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
+                        isActive
+                          ? 'translate-x-0.5 text-[#D6A52D]'
+                          : 'text-[#8E8E8E] group-hover:translate-x-0.5 group-hover:text-[#D6A52D]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
               </NavLink>
             ))}
+
             <NavLink
               to="/cart"
               onClick={closeMenu}
               className={({ isActive }) =>
-                `py-4 font-editorial text-3xl transition-colors ${
-                  isActive ? 'text-[#D6A52D]' : 'text-[#C7C7C7] hover:text-[#D6A52D]'
-                }`
+                `group flex min-h-[58px] w-full items-center justify-between px-6 py-3 font-editorial text-[28px] leading-tight transition-[opacity,transform,color,background-color] duration-300 ease-out hover:bg-[#161616] active:opacity-75 ${
+                  mobileOpen
+                    ? `translate-x-0 opacity-100 ${DRAWER_STAGGER_CLASSES[6]}`
+                    : 'translate-x-3 opacity-0 delay-0'
+                } ${isActive ? 'text-[#D6A52D]' : 'text-[#C7C7C7] hover:text-[#D6A52D]'}`
               }
             >
-              Shopping Bag ({totalItems})
+              {({ isActive }) => (
+                <>
+                  <span>Shopping Bag</span>
+                  <span className="flex items-center gap-2">
+                    <span className="font-mono text-sm font-medium tabular-nums text-[#D6A52D]">
+                      ({totalItems})
+                    </span>
+                    <ChevronRight
+                      className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
+                        isActive
+                          ? 'translate-x-0.5 text-[#D6A52D]'
+                          : 'text-[#8E8E8E] group-hover:translate-x-0.5 group-hover:text-[#D6A52D]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </>
+              )}
             </NavLink>
           </nav>
+        </div>
 
-          <div className="mt-10 flex flex-col gap-4 border-t border-[#1F1F1F] pt-6">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-[#D6A52D] px-6 py-3 text-sm font-semibold tracking-[0.06em] uppercase text-[#080808] transition-colors hover:bg-[#E5B742]"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Order on WhatsApp
-            </a>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#C7C7C7]">
-              <span>
-                {AD_HOUSE_BRAND.whatsappDisplay} / {AD_HOUSE_BRAND.secondaryWhatsappDisplay}
-              </span>
-              <span>{AD_HOUSE_BRAND.primaryMarket}</span>
-            </div>
+        <div className="mt-8 flex flex-col gap-3 border-t border-[#1F1F1F] px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 border border-[#2E2E2E] px-6 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-white transition-colors duration-150 hover:border-[#D6A52D] hover:bg-[#161616] hover:text-[#D6A52D] active:opacity-75"
+          >
+            {isLight ? (
+              <>
+                <Moon className="h-4 w-4" aria-hidden="true" />
+                Switch to Dark Mode
+              </>
+            ) : (
+              <>
+                <Sun className="h-4 w-4" aria-hidden="true" />
+                Switch to Light Mode
+              </>
+            )}
+          </button>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+            className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 bg-[#D6A52D] px-6 py-3 text-sm font-semibold tracking-[0.06em] uppercase text-[#080808] transition-colors duration-150 hover:bg-[#E5B742] active:opacity-90"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Order on WhatsApp
+          </a>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#8E8E8E]">
+            <span>
+              {AD_HOUSE_BRAND.whatsappDisplay} / {AD_HOUSE_BRAND.secondaryWhatsappDisplay}
+            </span>
+            <span>{AD_HOUSE_BRAND.primaryMarket}</span>
           </div>
         </div>
-      )}
+      </div>
     </>
   );
 }

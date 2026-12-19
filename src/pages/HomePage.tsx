@@ -116,7 +116,7 @@ export function HomePage() {
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/75 via-[#080808]/10 to-transparent"
               aria-hidden="true"
             />
-            <div className="absolute right-6 bottom-6 left-6 flex items-end justify-between gap-4 border-t border-white/20 pt-4 text-xs text-white">
+            <div className="ad-on-photo absolute right-6 bottom-6 left-6 flex items-end justify-between gap-4 border-t border-white/20 pt-4 text-xs text-white">
               <div>
                 <p className="font-semibold tracking-[0.14em] uppercase text-[#D6A52D]">
                   {AD_HOUSE_BRAND.collectionName}

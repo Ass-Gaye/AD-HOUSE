@@ -20,16 +20,29 @@
   html {
     background-color: #080808;
     color: #FFFFFF;
+    color-scheme: dark;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html[data-theme="light"] {
+    background-color: #FAF9F6;
+    color: #141311;
+    color-scheme: light;
+  }
+
   body {
     overflow-x: hidden;
     background-color: #080808;
     color: #FFFFFF;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html[data-theme="light"] body {
+    background-color: #FAF9F6;
+    color: #141311;
   }
 
   h1, h2, h3, .font-editorial {
@@ -53,4 +66,149 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* ============================================================================
+   AD HOUSE Light Mode Theme System
+   Preserves obsidian/gold/alabaster editorial elegance with accessible contrast.
+   Solid gold action buttons keep #D6A52D fill + #080808 ink.
+   ============================================================================ */
+html[data-theme="light"] .bg-\[\#080808\] {
+  background-color: #FAF9F6 !important;
+}
+html[data-theme="light"] .bg-\[\#080808\]\/95 {
+  background-color: rgba(250, 249, 246, 0.94) !important;
+}
+html[data-theme="light"] .bg-\[\#0B0B0B\],
+html[data-theme="light"] .bg-\[\#0C0C0C\],
+html[data-theme="light"] .bg-\[\#101010\] {
+  background-color: #F3F0E9 !important;
+}
+html[data-theme="light"] .bg-\[\#111111\],
+html[data-theme="light"] .bg-\[\#121212\] {
+  background-color: #FFFFFF !important;
+}
+html[data-theme="light"] .bg-\[\#151515\],
+html[data-theme="light"] .bg-\[\#161616\],
+html[data-theme="light"] .bg-\[\#181818\],
+html[data-theme="light"] .bg-\[\#1A1A1A\] {
+  background-color: #EDE9E0 !important;
+}
+html[data-theme="light"] .bg-\[\#17130A\] {
+  background-color: #FBF4E2 !important;
+}
+html[data-theme="light"] .bg-\[\#181010\],
+html[data-theme="light"] .bg-\[\#161010\] {
+  background-color: #FDF2F2 !important;
+}
+html[data-theme="light"] .bg-black\/80 {
+  background-color: rgba(15, 14, 12, 0.58) !important;
+}
+
+/* Hover backgrounds */
+html[data-theme="light"] .hover\:bg-\[\#101010\]:hover,
+html[data-theme="light"] .hover\:bg-\[\#161616\]:hover {
+  background-color: #F3F0E9 !important;
+}
+
+/* Text hierarchy */
+html[data-theme="light"] .text-white {
+  color: #141311 !important;
+}
+html[data-theme="light"] .text-\[\#E5E5E5\] {
+  color: #2A2825 !important;
+}
+html[data-theme="light"] .text-\[\#C7C7C7\] {
+  color: #36332E !important;
+}
+html[data-theme="light"] .text-\[\#8E8E8E\] {
+  color: #625E57 !important;
+}
+html[data-theme="light"] .text-\[\#777777\],
+html[data-theme="light"] .text-\[\#6D6D6D\],
+html[data-theme="light"] .text-\[\#666666\],
+html[data-theme="light"] .text-\[\#606060\] {
+  color: #777269 !important;
+}
+html[data-theme="light"] .placeholder-\[\#6D6D6D\]::placeholder,
+html[data-theme="light"] .placeholder-\[\#606060\]::placeholder {
+  color: #847E74 !important;
+}
+
+/* Accessible antique gold text on light surfaces (WCAG AA compliant) */
+html[data-theme="light"] .text-\[\#D6A52D\],
+html[data-theme="light"] .text-\[\#E5C25C\] {
+  color: #8F670D !important;
+}
+html[data-theme="light"] .hover\:text-\[\#D6A52D\]:hover,
+html[data-theme="light"] .hover\:text-\[\#E5B742\]:hover {
+  color: #8F670D !important;
+}
+html[data-theme="light"] .hover\:text-white:hover {
+  color: #141311 !important;
+}
+
+/* Status / alert text */
+html[data-theme="light"] .text-\[\#F5B4B4\],
+html[data-theme="light"] .text-\[\#F2A6A6\],
+html[data-theme="light"] .text-\[\#E38B8B\] {
+  color: #A02626 !important;
+}
+html[data-theme="light"] .text-\[\#E3CACA\] {
+  color: #6E2323 !important;
+}
+html[data-theme="light"] .text-\[\#E0A458\] {
+  color: #9A5F0A !important;
+}
+
+/* Hairline borders */
+html[data-theme="light"] .border-\[\#1E1E1E\],
+html[data-theme="light"] .border-\[\#1F1F1F\],
+html[data-theme="light"] .border-\[\#222222\],
+html[data-theme="light"] .border-\[\#242424\],
+html[data-theme="light"] .border-\[\#262626\],
+html[data-theme="light"] .border-\[\#2C2C2C\],
+html[data-theme="light"] .border-\[\#2E2E2E\],
+html[data-theme="light"] .border-\[\#303030\],
+html[data-theme="light"] .border-\[\#333333\],
+html[data-theme="light"] .border-\[\#444444\],
+html[data-theme="light"] .border-\[\#4A4A4A\] {
+  border-color: #DCD6CA !important;
+}
+html[data-theme="light"] .divide-\[\#1F1F1F\] > :not(:first-child),
+html[data-theme="light"] .divide-\[\#222222\] > :not(:first-child),
+html[data-theme="light"] .divide-\[\#242424\] > :not(:first-child) {
+  border-color: #E2DDD2 !important;
+}
+html[data-theme="light"] .border-\[\#3A3118\] {
+  border-color: #D7BA6B !important;
+}
+html[data-theme="light"] .border-\[\#5A2D2D\],
+html[data-theme="light"] .border-\[\#3A2323\] {
+  border-color: #E4B2B2 !important;
+}
+html[data-theme="light"] .hover\:border-white:hover {
+  border-color: #141311 !important;
+}
+
+/* Keep solid gold buttons & dark photo overlays razor-sharp */
+html[data-theme="light"] .ad-on-photo,
+html[data-theme="light"] .ad-on-photo .text-white {
+  color: #FFFFFF !important;
+}
+html[data-theme="light"] .ad-on-photo .text-\[\#E5E5E5\] {
+  color: #E5E5E5 !important;
+}
+html[data-theme="light"] .ad-on-photo .text-\[\#C7C7C7\] {
+  color: #C7C7C7 !important;
+}
+html[data-theme="light"] .ad-on-photo .text-\[\#D6A52D\] {
+  color: #E5B742 !important;
+}
+
+/* Preserve the unaltered official AD HOUSE logo on its crisp black plate in light mode */
+html[data-theme="light"] img[src*="African-design_2f5dc345"] {
+  mix-blend-mode: normal !important;
+  background-color: #080808;
+  padding: 4px 8px;
 }
