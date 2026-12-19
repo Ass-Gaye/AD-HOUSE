@@ -1,0 +1,6 @@
+{
+  "name": "AD HOUSE — African Designs House",
+  "description": "Official storefront and creative production platform for African Designs House (AD HOUSE), home of the NDAM collection in The Gambia. Wear the Vibe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
